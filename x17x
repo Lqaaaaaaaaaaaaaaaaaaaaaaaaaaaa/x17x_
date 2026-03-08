@@ -1,3 +1,5 @@
+loadstring(game:HttpGet('https://raw.githubusercontent.com/Lqaaaaaaaaaaaa/x17x_))()
+
 local Players = game:GetService("Players")
 local TweenService = game:GetService("TweenService")
 local StarterGui = game:GetService("StarterGui")
@@ -6,6 +8,9 @@ local Lighting = game:GetService("Lighting")
 local player = Players.LocalPlayer
 local correctKey = "Winter1" -- Change this to your key
 local discordLink = "https://discord.gg/EBEDAuJdnp" -- Change this to your Discord link
+
+local AllowedGames = {
+  [18642421777] = 
 
 -- ==================== KEY SYSTEM GUI ====================
 local screenGui = Instance.new("ScreenGui")
