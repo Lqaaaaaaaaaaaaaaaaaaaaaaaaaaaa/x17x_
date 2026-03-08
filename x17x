@@ -1,0 +1,214 @@
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+local StarterGui = game:GetService("StarterGui")
+local Lighting = game:GetService("Lighting")
+
+local player = Players.LocalPlayer
+local correctKey = "Winter1" -- Change this to your key
+local discordLink = "https://discord.gg/EBEDAuJdnp" -- Change this to your Discord link
+
+-- ==================== KEY SYSTEM GUI ====================
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "KeySystemGUI"
+screenGui.ResetOnSpawn = false
+screenGui.Parent = player:WaitForChild("PlayerGui")
+
+-- Add blur effect
+local blur = Instance.new("BlurEffect")
+blur.Size = 0
+blur.Parent = Lighting
+TweenService:Create(blur, TweenInfo.new(0.5), {Size = 24}):Play()
+
+-- Main frame
+local mainFrame = Instance.new("Frame")
+mainFrame.Name = "MainFrame"
+mainFrame.Size = UDim2.new(0, 400, 0, 300)
+mainFrame.Position = UDim2.new(0.5, -200, 0.5, -150)
+mainFrame.BackgroundColor3 = Color3.fromRGB(25, 25, 35)
+mainFrame.BorderSizePixel = 0
+mainFrame.Parent = screenGui
+
+local mainCorner = Instance.new("UICorner")
+mainCorner.CornerRadius = UDim.new(0, 12)
+mainCorner.Parent = mainFrame
+
+local mainStroke = Instance.new("UIStroke")
+mainStroke.Color = Color3.fromRGB(100, 200, 255)
+mainStroke.Thickness = 2
+mainStroke.Parent = mainFrame
+
+-- Title
+local titleLabel = Instance.new("TextLabel")
+titleLabel.Size = UDim2.new(1, 0, 0, 50)
+titleLabel.BackgroundTransparency = 1
+titleLabel.Text = "Enter Your Key"
+titleLabel.TextColor3 = Color3.fromRGB(100, 200, 255)
+titleLabel.TextScaled = true
+titleLabel.Font = Enum.Font.GothamBold
+titleLabel.Parent = mainFrame
+
+-- Subtitle
+local subtitleLabel = Instance.new("TextLabel")
+subtitleLabel.Size = UDim2.new(1, -20, 0, 25)
+subtitleLabel.Position = UDim2.new(0, 10, 0, 50)
+subtitleLabel.BackgroundTransparency = 1
+subtitleLabel.Text = "You need a key to access this script"
+subtitleLabel.TextColor3 = Color3.fromRGB(180, 180, 200)
+subtitleLabel.TextSize = 14
+subtitleLabel.Font = Enum.Font.Gotham
+subtitleLabel.Parent = mainFrame
+
+-- Key input
+local keyInput = Instance.new("TextBox")
+keyInput.Size = UDim2.new(1, -40, 0, 40)
+keyInput.Position = UDim2.new(0, 20, 0, 85)
+keyInput.BackgroundColor3 = Color3.fromRGB(40, 45, 60)
+keyInput.TextColor3 = Color3.fromRGB(255, 255, 255)
+keyInput.PlaceholderColor3 = Color3.fromRGB(120, 120, 140)
+keyInput.PlaceholderText = "Enter key here..."
+keyInput.Font = Enum.Font.Gotham
+keyInput.TextSize = 16
+keyInput.Parent = mainFrame
+
+local keyInputCorner = Instance.new("UICorner")
+keyInputCorner.CornerRadius = UDim.new(0, 8)
+keyInputCorner.Parent = keyInput
+
+-- Button container
+local buttonContainer = Instance.new("Frame")
+buttonContainer.Size = UDim2.new(1, -40, 0, 50)
+buttonContainer.Position = UDim2.new(0, 20, 0, 145)
+buttonContainer.BackgroundTransparency = 1
+buttonContainer.Parent = mainFrame
+
+local function createButton(text, position, callback)
+    local button = Instance.new("TextButton")
+    button.Size = UDim2.new(0.48, 0, 1, 0)
+    button.Position = UDim2.new(position, 0, 0, 0)
+    button.BackgroundColor3 = Color3.fromRGB(50, 120, 180)
+    button.TextColor3 = Color3.fromRGB(255, 255, 255)
+    button.Font = Enum.Font.GothamBold
+    button.TextSize = 14
+    button.Text = text
+    button.BorderSizePixel = 0
+    button.Parent = buttonContainer
+    
+    local buttonCorner = Instance.new("UICorner")
+    buttonCorner.CornerRadius = UDim.new(0, 8)
+    buttonCorner.Parent = button
+    
+    button.MouseEnter:Connect(function()
+        TweenService:Create(button, TweenInfo.new(0.2), {BackgroundColor3 = Color3.fromRGB(70, 150, 220)}):Play()
+    end)
+    
+    button.MouseLeave:Connect(function()
+        TweenService:Create(button, TweenInfo.new(0.2), {BackgroundColor3 = Color3.fromRGB(50, 120, 180)}):Play()
+    end)
+    
+    button.MouseButton1Click:Connect(callback)
+    
+    return button
+end
+
+local function loadMainGUI()
+    -- Hide key system
+    TweenService:Create(mainFrame, TweenInfo.new(0.3), {Position = mainFrame.Position + UDim2.new(0, 0, 0, 50), BackgroundTransparency = 0.5}):Play()
+    task.wait(0.3)
+    screenGui:Destroy()
+    
+    -- Load main GUI code here
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/Lqaaaaaaaaaaaaaaaaaaaaaaaaaaaa/x17x_/main/MainGUI.lua"))()
+end
+
+createButton("Check Key", 0, function()
+    if keyInput.Text == correctKey then
+        StarterGui:SetCore("SendNotification", {
+            Title = "✓ Success!",
+            Text = "Key accepted! Loading main menu...",
+            Duration = 3
+        })
+        task.wait(1)
+        loadMainGUI()
+    else
+        StarterGui:SetCore("SendNotification", {
+            Title = "✗ Invalid Key",
+            Text = "The key you entered is incorrect.",
+            Duration = 3
+        })
+    end
+end)
+
+createButton("Get Key", 0.52, function()
+    if setclipboard then
+        setclipboard(discordLink)
+        StarterGui:SetCore("SendNotification", {
+            Title = "📋 Copied!",
+            Text = "Discord link copied to clipboard!",
+            Duration = 3
+        })
+    end
+end)
+
+-- Status label
+local statusLabel = Instance.new("TextLabel")
+statusLabel.Size = UDim2.new(1, -40, 0, 20)
+statusLabel.Position = UDim2.new(0, 20, 0, 210)
+statusLabel.BackgroundTransparency = 1
+statusLabel.Text = "Don't have a key? Click 'Get Key' to join our Discord!"
+statusLabel.TextColor3 = Color3.fromRGB(150, 200, 100)
+statusLabel.TextSize = 12
+statusLabel.Font = Enum.Font.Gotham
+statusLabel.TextXAlignment = Enum.TextXAlignment.Center
+statusLabel.Parent = mainFrame
+
+-- Close button
+local closeButton = Instance.new("TextButton")
+closeButton.Size = UDim2.new(0, 30, 0, 30)
+closeButton.Position = UDim2.new(1, -35, 0, 5)
+closeButton.BackgroundColor3 = Color3.fromRGB(200, 80, 80)
+closeButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+closeButton.Font = Enum.Font.GothamBold
+closeButton.TextSize = 18
+closeButton.Text = "×"
+closeButton.BorderSizePixel = 0
+closeButton.Parent = mainFrame
+
+local closeCorner = Instance.new("UICorner")
+closeCorner.CornerRadius = UDim.new(0, 6)
+closeCorner.Parent = closeButton
+
+closeButton.MouseEnter:Connect(function()
+    TweenService:Create(closeButton, TweenInfo.new(0.2), {BackgroundColor3 = Color3.fromRGB(220, 100, 100)}):Play()
+end)
+
+closeButton.MouseLeave:Connect(function()
+    TweenService:Create(closeButton, TweenInfo.new(0.2), {BackgroundColor3 = Color3.fromRGB(200, 80, 80)}):Play()
+end)
+
+closeButton.MouseButton1Click:Connect(function()
+    TweenService:Create(mainFrame, TweenInfo.new(0.3), {Position = mainFrame.Position - UDim2.new(0, 0, 0, 50)}):Play()
+    TweenService:Create(blur, TweenInfo.new(0.3), {Size = 0}):Play()
+    task.wait(0.3)
+    screenGui:Destroy()
+end)
+
+-- Enter key to check
+keyInput.FocusLost:Connect(function(enterPressed)
+    if enterPressed then
+        if keyInput.Text == correctKey then
+            StarterGui:SetCore("SendNotification", {
+                Title = "✓ Success!",
+                Text = "Key accepted! Loading main menu...",
+                Duration = 3
+            })
+            task.wait(1)
+            loadMainGUI()
+        else
+            StarterGui:SetCore("SendNotification", {
+                Title = "✗ Invalid Key",
+                Text = "The key you entered is incorrect.",
+                Duration = 3
+            })
+        end
+    end
+end)
